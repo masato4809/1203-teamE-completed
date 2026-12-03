@@ -23,6 +23,13 @@
             android:layout_height="280dp" />
 
         <TextView
+            android:id="@+id/recommendationText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="16dp"
+            android:textSize="14sp" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/total_budget"
@@ -33,8 +40,12 @@
             android:id="@+id/totalBudgetInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/budget_input_background"
             android:hint="@string/budget_amount_hint"
             android:inputType="numberDecimal"
+            android:minHeight="48dp"
+            android:padding="12dp"
             android:autofillHints="no" />
     </LinearLayout>
 </ScrollView>
