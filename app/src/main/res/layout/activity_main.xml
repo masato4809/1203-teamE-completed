@@ -76,7 +76,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#ffa500"
+            android:background="@color/colorPrimary"
             android:text="@string/withdrawal_details"
             android:textColor="#ffffff"
             android:textSize="18sp" />
@@ -85,7 +85,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#ffbb00"
+            android:background="@color/colorSurfaceGreen"
             android:gravity="center"
             android:text="@string/date" />
 
@@ -93,7 +93,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="2"
-            android:background="#ffbb00"
+            android:background="@color/colorSurfaceGreen"
             android:gravity="center"
             android:text="@string/contents" />
 
@@ -101,7 +101,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#ffbb00"
+            android:background="@color/colorSurfaceGreen"
             android:gravity="center"
             android:text="@string/amount" />
     </LinearLayout>
@@ -120,7 +120,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#ffa500"
+            android:background="@color/colorPrimary"
             android:text="@string/budget"
             android:textColor="#ffffff"
             android:textSize="18sp" />
@@ -181,7 +181,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#ffa500"
+        android:background="@color/colorPrimary"
         android:text="@string/max_spending"
         android:textColor="#ffffff"
         android:textSize="18sp" />
@@ -195,7 +195,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#ffbb00"
+            android:background="@color/colorSurfaceGreen"
             android:gravity="center"
             android:text="@string/max_date" />
 
@@ -203,7 +203,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#ffbb00"
+            android:background="@color/colorSurfaceGreen"
             android:gravity="center"
             android:text="@string/max_dealer" />
 
@@ -211,7 +211,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#ffbb00"
+            android:background="@color/colorSurfaceGreen"
             android:gravity="center"
             android:text="@string/max_contents" />
 
@@ -219,7 +219,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#ffbb00"
+            android:background="@color/colorSurfaceGreen"
             android:gravity="center"
             android:text="@string/max_purpose" />
 
@@ -227,7 +227,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#ffbb00"
+            android:background="@color/colorSurfaceGreen"
             android:gravity="center"
             android:text="@string/max_amount" />
     </LinearLayout>
