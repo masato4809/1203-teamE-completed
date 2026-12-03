@@ -175,6 +175,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         TextView tv = (TextView) view;
         String buttonName = tv.getText().toString();
         intent.putExtra("ButtonName",buttonName);
+        intent.putExtra("UserId", getIntent().getStringExtra("UserId"));
 
         startActivity(intent); //画面遷移
     }

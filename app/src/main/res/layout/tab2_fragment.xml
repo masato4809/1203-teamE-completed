@@ -1,14 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".Tab2Fragment">
+    android:layout_height="match_parent">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/tab2_contents" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-</FrameLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/category_budget"
+            android:textColor="@color/colorPrimaryDark"
+            android:textSize="20sp" />
+
+        <jp.co.jri.internship.fintech_sample1.BudgetPieChartView
+            android:id="@+id/budgetPieChart"
+            android:layout_width="match_parent"
+            android:layout_height="280dp" />
+
+        <EditText
+            android:id="@+id/livingBudgetInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/living_budget"
+            android:inputType="numberDecimal"
+            android:autofillHints="no" />
+
+        <EditText
+            android:id="@+id/leisureBudgetInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/leisure_budget"
+            android:inputType="numberDecimal"
+            android:autofillHints="no" />
+
+        <EditText
+            android:id="@+id/savingsBudgetInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/savings_budget"
+            android:inputType="numberDecimal"
+            android:autofillHints="no" />
+
+        <EditText
+            android:id="@+id/investmentBudgetInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/investment_budget"
+            android:inputType="numberDecimal"
+            android:autofillHints="no" />
+    </LinearLayout>
+
+</ScrollView>

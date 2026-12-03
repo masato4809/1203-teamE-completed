@@ -33,4 +33,11 @@
     <string name="list3">"List3"</string>
     <string name="tab1_contents" tools:ignore="Typos">"TAB1の内容（フラグメント）"</string>
     <string name="tab2_contents">"TAB2の内容（フラグメント）"</string>
+    <string name="total_budget">全体の予算（円）</string>
+    <string name="category_budget">カテゴリ別の予算（円）</string>
+    <string name="budget_amount_hint">金額を入力</string>
+    <string name="living_budget">生活費の予算</string>
+    <string name="leisure_budget">遊興費の予算</string>
+    <string name="savings_budget">貯蓄の予算</string>
+    <string name="investment_budget">投資の予算</string>
 </resources>
