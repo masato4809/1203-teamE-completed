@@ -19,7 +19,8 @@ public class Tab2Fragment extends Fragment {
 
         BudgetPieChartView chart = v.findViewById(R.id.budgetPieChart);
         String userId = requireArguments().getString("UserId");
-        Runnable refreshChart = () -> chart.setValues(BudgetInput.chartValues(requireContext(), userId));
+        //Runnable refreshChart = () -> chart.setValues(BudgetInput.chartValues(requireContext(), userId));
+        Runnable refreshChart = () -> {};
         int[] ids = {R.id.livingBudgetInput, R.id.leisureBudgetInput,
                 R.id.savingsBudgetInput, R.id.investmentBudgetInput};
         for (int i = 0; i < ids.length; i++) {
@@ -27,7 +28,7 @@ public class Tab2Fragment extends Fragment {
             BudgetInput.bind(input, requireContext(), userId, BudgetInput.CATEGORIES[i], refreshChart);
         }
 
-        refreshChart.run();
+        //refreshChart.run();
 
         return v;
     }
