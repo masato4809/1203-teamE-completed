@@ -33,4 +33,6 @@
     <string name="list3">"List3"</string>
     <string name="tab1_contents" tools:ignore="Typos">"TAB1の内容（フラグメント）"</string>
     <string name="tab2_contents">"TAB2の内容（フラグメント）"</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
