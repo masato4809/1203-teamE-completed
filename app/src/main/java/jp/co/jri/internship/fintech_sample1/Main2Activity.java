@@ -31,7 +31,13 @@ public class Main2Activity extends AppCompatActivity {
         new TabLayoutMediator(
                 tabs,
                 pager,
-                (tab, position) -> tab.setText("TAB" + (position + 1))
+                (tab, position) -> {
+                    if (position == 2) {
+                        tab.setText("予算");
+                    } else {
+                        tab.setText("TAB" + (position + 1));
+                    }
+                }
         ).attach();
     }
 }
