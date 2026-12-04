@@ -10,24 +10,44 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import java.io.IOException;
+import java.text.NumberFormat;
 import java.util.Locale;
 
 public class BudgetFragment extends Fragment {
+
+    private BudgetPieChartView chart;
+    private TextView status;
+  　private TextView totalBudgetText;
+
+    private TextView livingText;
+    private TextView leisureText;
+    private TextView savingsText;
+    private TextView investmentText;
 
     @Nullable
     @Override
     public View onCreateView(
             @NonNull LayoutInflater inflater,
             @Nullable ViewGroup container,
-            @Nullable Bundle savedInstanceState) {
-
+            @Nullable Bundle savedInstanceState
+    ) {
         View view = inflater.inflate(
                 R.layout.fragment_budget,
                 container,
                 false
         );
 
-        showBudgets(view);
+        // XMLの画面部品を取得
+        chart = view.findViewById(R.id.confirmedBudgetChart);
+        status = view.findViewById(R.id.budget_status);
+      　totalBudgetText = view.findViewById(R.id.text_total_budget);
+
+        livingText = view.findViewById(R.id.text_living_budget);
+        leisureText = view.findViewById(R.id.text_fun_budget);
+        savingsText = view.findViewById(R.id.text_saving_budget);
+        investmentText = view.findViewById(R.id.text_investment_budget);
+
         return view;
     }
 
@@ -35,50 +55,138 @@ public class BudgetFragment extends Fragment {
     public void onResume() {
         super.onResume();
 
-        // 入力画面から戻ったときにも、最新の予算を表示する
-        View view = getView();
-        if (view != null) {
-            showBudgets(view);
+        // 画面に戻るたび、今月の最新予算を読み込む
+        showCurrentBudget();
+    }
+
+    private void showCurrentBudget() {
+        // 前回の表示をいったん消す
+        chart.setVisibility(View.GONE);
+        clearAmounts();
+
+        try {
+            BudgetCsv.MonthlyBudget budget =
+                    BudgetCsv.loadCurrentMonth(requireContext());
+
+            if (budget == null) {
+                status.setText("今月の予算はまだ登録されていません");
+                return;
+            }
+long totalBudget;
+
+if (budget.isAllBudget) {
+    totalBudget = budget.totalAmount;
+} else {
+    totalBudget = 0L;
+    for (long amount : budget.categoryAmounts) {
+        totalBudget += amount;
+    }
+}
+
+totalBudgetText.setText("全体予算：" + formatYen(totalBudget));
+            long[] amounts;
+
+            if (budget.isAllBudget) {
+                // 先月の支出を取得
+                long[] previousSpending =
+                        BudgetRecommendation.getPreviousMonthSpending(
+                                requireContext()
+                        );
+
+                // 全体予算を先月の支出割合で配分
+                amounts = BudgetCsv.allocateBudget(
+                        budget.totalAmount,
+                        previousSpending
+                );
+
+                if (amounts == null) {
+                    status.setText(
+                            "今月の全体予算："
+                                    + formatYen(budget.totalAmount)
+                                    + "\n先月の支出データがないため、"
+                                    + "カテゴリー別に配分できません"
+                    );
+                    return;
+                }
+
+                status.setText(
+                        "全体予算を先月の支出割合で配分しています"
+                );
+
+            } else {
+                // カテゴリー別予算をそのまま使用
+                amounts = budget.categoryAmounts;
+
+                status.setText("カテゴリー別に登録した今月の予算");
+            }
+
+            showAmounts(amounts);
+
+        } catch (IOException e) {
+            android.util.Log.e(
+                    "BudgetFragment",
+                    "予算の読み込みに失敗しました",
+                    e
+            );
+
+            status.setText(
+                    "予算を読み込めませんでした："
+                            + e.getMessage()
+            );
         }
     }
 
-    private void showBudgets(View view) {
-        String userId = requireActivity()
-                .getIntent()
-                .getStringExtra("UserId");
+    private void showAmounts(long[] amounts) {
+        livingText.setText("生活費：" + formatYen(amounts[0]));
+        leisureText.setText("遊興費：" + formatYen(amounts[1]));
+        savingsText.setText("貯蓄：" + formatYen(amounts[2]));
+        investmentText.setText("投資：" + formatYen(amounts[3]));
 
-        String[] budgets = BudgetInput.load(requireContext(), userId);
+        /*
+         * 現在のグラフはfloat型で金額を受け取る。
+         * 整数の金額を正確に表示できる範囲を確認する。
+         */
+        float[] chartAmounts = new float[amounts.length];
+        boolean hasPositiveAmount = false;
 
-        setBudgetText(view, R.id.text_total_budget, "全体予算", budgets[2]);
-        setBudgetText(view, R.id.text_living_budget, "生活費", budgets[3]);
-        setBudgetText(view, R.id.text_fun_budget, "遊興費", budgets[4]);
-        setBudgetText(view, R.id.text_saving_budget, "貯蓄", budgets[5]);
-        setBudgetText(view, R.id.text_investment_budget, "投資", budgets[6]);
-    }
-
-    private void setBudgetText(
-            View view,
-            int viewId,
-            String category,
-            String amount) {
-
-        String displayAmount;
-
-        if (amount == null || amount.trim().isEmpty()) {
-            displayAmount = "未設定";
-        } else {
-            try {
-                displayAmount = String.format(
-                        Locale.JAPAN,
-                        "%,d円",
-                        Long.parseLong(amount)
+        for (int i = 0; i < amounts.length; i++) {
+            if (amounts[i] > 16_777_216L) {
+                status.setText(
+                        status.getText()
+                                + "\n金額が大きいためグラフを表示できません"
                 );
-            } catch (NumberFormatException e) {
-                displayAmount = amount + "円";
+                return;
+            }
+
+            chartAmounts[i] = (float) amounts[i];
+
+            if (amounts[i] > 0L) {
+                hasPositiveAmount = true;
             }
         }
 
-        TextView textView = view.findViewById(viewId);
-        textView.setText(category + "：" + displayAmount);
+        if (!hasPositiveAmount) {
+            status.setText(status.getText() + "\n予算の合計は0円です");
+            return;
+        }
+
+        chart.setCenterTitle("今月の予算");
+        chart.setValues(chartAmounts);
+        chart.setVisibility(View.VISIBLE);
+    }
+
+    private void clearAmounts() {
+      　totalBudgetText.setText("全体予算：未設定");
+        livingText.setText("生活費：未設定");
+        leisureText.setText("遊興費：未設定");
+        savingsText.setText("貯蓄：未設定");
+        investmentText.setText("投資：未設定");
+    }
+
+    private String formatYen(long amount) {
+        NumberFormat format =
+                NumberFormat.getIntegerInstance(Locale.JAPAN);
+
+        return format.format(amount) + "円";
     }
 }

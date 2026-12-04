@@ -24,6 +24,19 @@
         android:textSize="22sp"
         android:textStyle="bold" />
 
+  <TextView
+    android:id="@+id/budget_status"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="12dp"
+    android:text="予算を読み込み中"
+    android:textSize="16sp" />
+
+<jp.co.jri.internship.fintech_sample1.BudgetPieChartView
+    android:id="@+id/confirmedBudgetChart"
+    android:layout_width="match_parent"
+    android:layout_height="280dp"
+    android:visibility="gone" />
     <TextView
         android:id="@+id/text_living_budget"
         android:layout_width="match_parent"
