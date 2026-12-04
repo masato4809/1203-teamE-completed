@@ -49,6 +49,7 @@ public class ExpenseFragment extends Fragment {
                 false);
 
         pieChartView = view.findViewById(R.id.expensePieChart);
+
         return view;
     }
 

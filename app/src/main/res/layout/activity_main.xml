@@ -36,7 +36,7 @@
     <LinearLayout
         android:id="@+id/characterContainer"
         android:layout_width="match_parent"
-        android:layout_height="280dp"
+        android:layout_height="200dp"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
         android:layout_marginBottom="8dp"
@@ -48,7 +48,7 @@
 
         <ImageView
             android:id="@+id/ivFeaturedCharacter"
-            android:layout_width="match_parent"
+            android:layout_width="220dp"
             android:layout_height="0dp"
             android:layout_weight="1"
             android:scaleType="fitCenter" />
@@ -56,7 +56,7 @@
         <LinearLayout
             android:id="@+id/companionRow"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="40dp"
             android:gravity="center"
             android:orientation="horizontal"
             android:visibility="gone" />

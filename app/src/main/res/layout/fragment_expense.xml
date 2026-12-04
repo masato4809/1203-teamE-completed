@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/expenseScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
@@ -75,7 +76,8 @@
           android:id="@+id/lvHistoricalData"
           android:layout_width="match_parent"
           android:layout_height="300dp"
-          android:nestedScrollingEnabled="true" />
+          android:nestedScrollingEnabled="false"
+          android:scrollbars="none" />
 
       <TextView
           android:layout_width="match_parent"
