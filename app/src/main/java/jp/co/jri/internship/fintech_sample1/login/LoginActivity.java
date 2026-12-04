@@ -18,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import jp.co.jri.internship.fintech_sample1.MainActivity;
+import jp.co.jri.internship.fintech_sample1.AppBrand;
 import jp.co.jri.internship.fintech_sample1.R;
 
 public class LoginActivity extends AppCompatActivity {
@@ -31,6 +32,7 @@ public class LoginActivity extends AppCompatActivity {
 
         // レイアウト（activity_login.xml）を表示する
         setContentView(R.layout.activity_login);
+        AppBrand.showInActionBar(this);
 
         loginViewModel = new ViewModelProvider(this, new LoginViewModelFactory())
                 .get(LoginViewModel.class);
