@@ -75,12 +75,14 @@ public class ExpenseFragment extends Fragment {
             });
         }
 
-        // 初期表示時の描画
-        updatePieChart();
+        // 初期状態は空データをセット（「表示」ボタン押下まで全件表示しない）
+        if (pieChartView != null) {
+            pieChartView.setData(new ArrayList<>(), new ArrayList<>());
+        }
     }
 
     /**
-     * 支出データのみを抽出し、カテゴリーごとに集計して円グラフを更新する
+     * 指定期間の支出データのみを抽出し、用途(use)ごとに集計して円グラフを更新する
      */
     private void updatePieChart() {
         if (pieChartView == null || getContext() == null) {
@@ -107,36 +109,31 @@ public class ExpenseFragment extends Fragment {
         File file = context.getFileStreamPath(filename);
         parser.readerFintechDataBase(context, file.exists());
 
-        // カテゴリーごとの支出合計を格納するマップ
         Map<String, Long> categoryTotals = new HashMap<>();
 
         for (FintechData fdata : parser.fintechObjects) {
-            // 期間絞り込み（空欄の場合は全期間を対象にする）
-            if (!startDate.isEmpty() && fdata.getTransDate().compareTo(startDate) < 0) {
-                continue;
-            }
-            if (!endDate.isEmpty() && fdata.getTransDate().compareTo(endDate) > 0) {
-                continue;
-            }
+            // MainActivityの入出金履歴と同じ期間判定条件
+            if (fdata.getTransDate().compareTo(startDate) >= 0) {
+                if (fdata.getTransDate().compareTo(endDate) <= 0) {
+                    // 支出のみ抽出（amount < 0 のデータ）
+                    if (fdata.getAmount() < 0) {
+                        String category = fdata.getUse();
+                        if (category == null || category.trim().isEmpty()) {
+                            category = "未分類";
+                        }
 
-            // 支出のみ抽出（amount < 0 のデータ）
-            if (fdata.getAmount() < 0) {
-                String category = fdata.getUse();
-                if (category == null || category.trim().isEmpty()) {
-                    category = "未分類";
+                        long expenseAmount = -((long) fdata.getAmount());
+                        Long current = categoryTotals.get(category);
+                        if (current == null) {
+                            current = 0L;
+                        }
+                        categoryTotals.put(category, current + expenseAmount);
+                    }
                 }
-
-                // 支出は負の値で格納されているため符号を反転して加算
-                long expenseAmount = -((long) fdata.getAmount());
-                Long current = categoryTotals.get(category);
-                if (current == null) {
-                    current = 0L;
-                }
-                categoryTotals.put(category, current + expenseAmount);
             }
         }
 
-        // リストに詰め替えて金額の大きい順（降順）にソート
+        // 金額の大きい順（降順）にソート
         List<CategoryItem> itemList = new ArrayList<>();
         for (String key : categoryTotals.keySet()) {
             itemList.add(new CategoryItem(key, categoryTotals.get(key)));
