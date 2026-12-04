@@ -119,6 +119,7 @@ public class LoginActivity extends AppCompatActivity {
         String welcome = getString(R.string.welcome) + model.getDisplayName();
         Intent intent = new Intent(this, MainActivity.class);  // インテントの作成
         intent.putExtra("UserId", ((EditText) findViewById(R.id.userId)).getText().toString());
+        intent.putExtra("ConsecutiveDays", model.getConsecutiveDays());
         startActivity(intent);                                 // 画面遷移
 
         Toast.makeText(getApplicationContext(), welcome, Toast.LENGTH_LONG).show(); // トーストを画面表示してユーザーへ通知
