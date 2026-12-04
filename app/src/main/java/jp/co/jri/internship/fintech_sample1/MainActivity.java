@@ -38,6 +38,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         TextView loginStatus = findViewById(R.id.tvLoginStatus);
         loginStatus.setText(getString(R.string.login_status, consecutiveDays));
         showCharacters(CharacterProgression.stageFor(consecutiveDays));
+        findViewById(R.id.btLogout).setOnClickListener(v -> SessionNavigation.logout(this));
 
         ViewPager2 viewPager = findViewById(R.id.mainViewPager);
         viewPager.setAdapter(new MainPagerAdapter(this));
