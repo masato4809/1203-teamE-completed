@@ -8,6 +8,9 @@
     <string name="welcome">"ようこそ "</string>
     <string name="login_status">連続ログイン: %1$d日</string>
     <string name="midosuke_character">ミドすけ</string>
+    <string name="papa_character">パパすけ</string>
+    <string name="mama_character">ママすけ</string>
+    <string name="grandparents_character">ジィすけとバァすけ</string>
     <string name="invalid_userId">有効なユーザーIDを入力してください</string>
     <string name="invalid_password">パスワードは6文字以上で入力してください</string>
     <string name="login_failed">"ユーザーIDまたはパスワードが正しくありません"</string>

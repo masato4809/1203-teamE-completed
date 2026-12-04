@@ -105,15 +105,32 @@ public class CsvReader {
             }
             seed = bytes.toByteArray();
         }
+        String dashSeedChecksum;
+        String emptySeedChecksum;
+        String emptySeedWithEmptyLineChecksum;
         try {
-            byte[] digest = MessageDigest.getInstance("SHA-256").digest(seed);
-            userSeedChecksum = Base64.encodeToString(digest, Base64.NO_WRAP);
+            MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
+            userSeedChecksum = Base64.encodeToString(sha256.digest(seed), Base64.NO_WRAP);
+            // 日時欄の表記だけが変わった場合は、端末側の連続記録を引き継ぐ。
+            String dashSeed = new String(seed, StandardCharsets.UTF_8)
+                    .replace("," + UserData.DUMMY_LAST_LOGIN_AT + ",", ",-,");
+            String emptySeed = dashSeed.replace(",-,", ",,");
+            dashSeedChecksum = Base64.encodeToString(
+                    sha256.digest(dashSeed.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP);
+            emptySeedChecksum = Base64.encodeToString(
+                    sha256.digest(emptySeed.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP);
+            emptySeedWithEmptyLineChecksum = Base64.encodeToString(
+                    sha256.digest((emptySeed + "\n").getBytes(StandardCharsets.UTF_8)),
+                    Base64.NO_WRAP);
         } catch (NoSuchAlgorithmException e) {
             throw new IOException("Cannot calculate user CSV checksum", e);
         }
         String appliedChecksum = context.getSharedPreferences("UserDataBase", Context.MODE_PRIVATE)
                 .getString("seedChecksum", null);
-        boolean useLocal = localFile.exists() && userSeedChecksum.equals(appliedChecksum);
+        boolean useLocal = localFile.exists() && (userSeedChecksum.equals(appliedChecksum)
+                || dashSeedChecksum.equals(appliedChecksum)
+                || emptySeedChecksum.equals(appliedChecksum)
+                || emptySeedWithEmptyLineChecksum.equals(appliedChecksum));
         try (InputStream inputStream = useLocal
                     ? new AtomicFile(localFile).openRead()
                     : new ByteArrayInputStream(seed);

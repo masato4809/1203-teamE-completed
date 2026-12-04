@@ -8,13 +8,45 @@
     android:orientation="vertical"
     android:fitsSystemWindows="true">
 
-    <ImageView
-        android:id="@+id/ivMidosuke"
+    <TextView
+        android:id="@+id/tvLoginStatus"
         android:layout_width="match_parent"
-        android:layout_height="120dp"
-        android:contentDescription="@string/midosuke_character"
-        android:scaleType="fitCenter"
-        android:src="@drawable/midosuke" />
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:textColor="@color/colorPrimary"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/characterContainer"
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/character_panel"
+        android:elevation="4dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="6dp">
+
+        <ImageView
+            android:id="@+id/ivFeaturedCharacter"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:scaleType="fitCenter" />
+
+        <LinearLayout
+            android:id="@+id/companionRow"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone" />
+    </LinearLayout>
 
     <!-- 全タブ共通：対象期間の入力領域 -->
     <LinearLayout

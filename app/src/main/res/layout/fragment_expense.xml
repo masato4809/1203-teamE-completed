@@ -8,7 +8,6 @@
   </LinearLayout>
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
     <ListView android:id="@+id/lvHistoricalData" android:layout_width="match_parent" android:layout_height="300dp" />
-    <TextView android:id="@+id/tvLoginStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:textSize="16sp" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/colorPrimary" android:text="@string/budget" android:textColor="#ffffff" android:textSize="18sp" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal">
       <TextView android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="@string/income" android:textSize="16sp" />

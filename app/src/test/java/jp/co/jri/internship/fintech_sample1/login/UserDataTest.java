@@ -42,8 +42,24 @@ public class UserDataTest {
 
     @Test
     public void keepsConfiguredCsvValueOnFirstLogin() throws Exception {
-        UserData user = new UserData("id", "password", "name", "", 5);
+        UserData user = new UserData("id", "password", "name", UserData.DUMMY_LAST_LOGIN_AT, 5);
         user.recordLogin(date("2026-12-01 09:00"));
         assertEquals(5, user.getConsecutiveDays());
+    }
+
+    @Test
+    public void normalizesOldEmptyTimestamp() {
+        UserData user = new UserData("id", "password", "name", "", 1);
+        assertEquals("id,password,name," + UserData.DUMMY_LAST_LOGIN_AT + ",1", user.toCsvRow());
+        UserData dashUser = new UserData("id", "password", "name", "-", 1);
+        assertEquals(user.toCsvRow(), dashUser.toCsvRow());
+    }
+
+    @Test
+    public void capsConsecutiveDaysAtThirty() throws Exception {
+        UserData user = new UserData("id", "password", "name", UserData.DUMMY_LAST_LOGIN_AT, 30);
+        user.recordLogin(date("2026-12-01 09:00"));
+        user.recordLogin(date("2026-12-02 09:00"));
+        assertEquals(30, user.getConsecutiveDays());
     }
 }
