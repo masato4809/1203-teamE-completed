@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true">
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/colorPrimary" android:text="@string/withdrawal_details" android:textColor="#ffffff" android:textSize="18sp" />
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
     <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@color/colorSurfaceGreen" android:gravity="center" android:text="@string/date" />
@@ -7,7 +11,7 @@
     <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@color/colorSurfaceGreen" android:gravity="center" android:text="@string/amount" />
   </LinearLayout>
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-    <ListView android:id="@+id/lvHistoricalData" android:layout_width="match_parent" android:layout_height="300dp" />
+    <ListView android:id="@+id/lvHistoricalData" android:layout_width="match_parent" android:layout_height="300dp" android:nestedScrollingEnabled="true" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/colorPrimary" android:text="@string/budget" android:textColor="#ffffff" android:textSize="18sp" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal">
       <TextView android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="@string/income" android:textSize="16sp" />
@@ -48,3 +52,4 @@
       android:layout_width="match_parent"
       android:layout_height="wrap_content" />
 </LinearLayout>
+</androidx.core.widget.NestedScrollView>
