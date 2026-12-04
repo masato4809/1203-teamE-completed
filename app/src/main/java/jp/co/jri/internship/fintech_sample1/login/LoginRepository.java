@@ -34,4 +34,10 @@ public class LoginRepository {
         }
         return result;
     }
+
+    public static void clearCurrentUser() {
+        if (instance != null) {
+            instance.user = null;
+        }
+    }
 }

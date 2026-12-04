@@ -1,10 +1,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="Typos">Fintech_sample1</string>
+    <string name="app_name">ミドバジェ</string>
+    <string name="app_subtitle">〜ミドスケバジェット〜</string>
     <string name="title_activity_login">ログイン</string>
     <string name="prompt_userId">ユーザーID</string>
     <string name="prompt_password">パスワード</string>
     <string name="action_sign_in">ログイン</string>
     <string name="action_sign_in_short">ログイン</string>
+    <string name="logout">ログアウト</string>
     <string name="welcome">"ようこそ "</string>
     <string name="login_status">連続ログイン: %1$d日</string>
     <string name="midosuke_character">ミドすけ</string>
