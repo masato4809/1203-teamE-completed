@@ -2,15 +2,22 @@ package jp.co.jri.internship.fintech_sample1;
 
 import android.content.Context;
 import android.content.res.AssetManager;
+import android.util.Base64;
 import android.util.Log;
+import android.util.AtomicFile;
 
 import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,6 +28,7 @@ public class CsvReader {
     private static final String TAG = "CsvReader";
     public List<FintechData> fintechObjects = new ArrayList<>();
     public List<UserData> userObjects = new ArrayList<>();
+    private String userSeedChecksum;
 
     // FintechDataを読み込む処理（fintechObjectsに格納される）
     // flagがtrueのとき（ローカルファイルが存在）：ローカルファイル(LocalFintechDataBase.txt)から読み込む
@@ -84,27 +92,69 @@ public class CsvReader {
     }
 
     // UserDataを読み込む処理（userObjectsに格納される）
-    public void readerUserDataBase(Context context) {
+    public void readerUserDataBase(Context context) throws IOException {
         AssetManager assetManager = context.getResources().getAssets();
+        File localFile = new File(context.getFilesDir(), "UserDataBase.csv");
+        byte[] seed;
+        try (InputStream assetInput = assetManager.open("UserDataBase.csv");
+             ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = assetInput.read(buffer)) != -1) {
+                bytes.write(buffer, 0, count);
+            }
+            seed = bytes.toByteArray();
+        }
         try {
-            // CSVファイルの読み込み
-            InputStream inputStream = assetManager.open("UserDataBase.csv");
-            InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
-            BufferedReader bufferReader = new BufferedReader(inputStreamReader);
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(seed);
+            userSeedChecksum = Base64.encodeToString(digest, Base64.NO_WRAP);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IOException("Cannot calculate user CSV checksum", e);
+        }
+        String appliedChecksum = context.getSharedPreferences("UserDataBase", Context.MODE_PRIVATE)
+                .getString("seedChecksum", null);
+        boolean useLocal = localFile.exists() && userSeedChecksum.equals(appliedChecksum);
+        try (InputStream inputStream = useLocal
+                    ? new AtomicFile(localFile).openRead()
+                    : new ByteArrayInputStream(seed);
+             BufferedReader bufferReader = new BufferedReader(
+                     new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
             String line;
             while ((line = bufferReader.readLine()) != null) {
                 // カンマ区切りで１つづつ配列に入れる
-                String[] RowData = line.split(",");
+                String[] RowData = line.split(",", -1);
+                if (RowData.length != 5 && RowData.length != 6) {
+                    throw new IOException("Invalid user CSV row");
+                }
+                // 旧形式の6列目には連続記録、5列目には廃止した累計日数が入る。
                 UserData userData = new UserData(
                         RowData[0],
                         RowData[1],
-                        RowData[2]
+                        RowData[2],
+                        RowData[3],
+                        Integer.parseInt(RowData[RowData.length - 1])
                 );
                 userObjects.add(userData);
             }
-            bufferReader.close();
+        }
+    }
+
+    public void writeUserDataBase(Context context) throws IOException {
+        AtomicFile file = new AtomicFile(new File(context.getFilesDir(), "UserDataBase.csv"));
+        FileOutputStream output = null;
+        try {
+            output = file.startWrite();
+            for (UserData user : userObjects) {
+                output.write((user.toCsvRow() + "\n").getBytes(StandardCharsets.UTF_8));
+            }
+            file.finishWrite(output);
+            context.getSharedPreferences("UserDataBase", Context.MODE_PRIVATE).edit()
+                    .putString("seedChecksum", userSeedChecksum).apply();
         } catch (IOException e) {
-            Log.e(TAG, "CSV読み込みエラー", e);
+            if (output != null) {
+                file.failWrite(output);
+            }
+            throw e;
         }
     }
 }

@@ -28,6 +28,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         // レイアウト（activity_main.xml）を表示する
         setContentView(R.layout.activity_main);
 
+        TextView loginStatus = findViewById(R.id.tvLoginStatus);
+        int consecutiveDays = getIntent().getIntExtra("ConsecutiveDays", 0);
+        loginStatus.setText(getString(R.string.login_status, consecutiveDays));
+
         // 「表示」ボタンをタップしたらonClick()を呼び出す
         findViewById(R.id.btSearch).setOnClickListener(this);
         // 「遷移」ボタンをタップしたらonClick()を呼び出す

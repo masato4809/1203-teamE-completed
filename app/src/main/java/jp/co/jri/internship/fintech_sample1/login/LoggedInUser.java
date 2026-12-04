@@ -7,10 +7,12 @@ public class LoggedInUser {
 
     private String userId;
     private String displayName;
+    private final int consecutiveDays;
 
-    public LoggedInUser(String userId, String displayName) {
+    public LoggedInUser(String userId, String displayName, int consecutiveDays) {
         this.userId = userId;
         this.displayName = displayName;
+        this.consecutiveDays = consecutiveDays;
     }
 
     public String getUserId() {
@@ -19,5 +21,9 @@ public class LoggedInUser {
 
     public String getDisplayName() {
         return displayName;
+    }
+
+    public int getConsecutiveDays() {
+        return consecutiveDays;
     }
 }

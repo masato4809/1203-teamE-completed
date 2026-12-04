@@ -3,6 +3,7 @@ package jp.co.jri.internship.fintech_sample1.login;
 import android.content.Context;
 
 import java.io.IOException;
+import java.util.Date;
 
 import jp.co.jri.internship.fintech_sample1.CsvReader;
 
@@ -29,7 +30,11 @@ public class LoginDataSource {
             for (UserData user : csvReader.userObjects) {
                 if (user.getUserId().equals(userId) && user.getPassword().equals(password)) {
                     // 認証成功
-                    LoggedInUser loggedInUser = new LoggedInUser(user.getUserId(), user.getDisplayName());
+                    user.recordLogin(new Date());
+                    csvReader.writeUserDataBase(context);
+                    LoggedInUser loggedInUser = new LoggedInUser(
+                            user.getUserId(), user.getDisplayName(),
+                            user.getConsecutiveDays());
                     return new Result.Success<>(loggedInUser);
                 }
             }
