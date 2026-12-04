@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         // 「表示」ボタンをタップしたらonClick()を呼び出す
         findViewById(R.id.btSearch).setOnClickListener(this);
-        // 「遷移」ボタンをタップしたらonClick()を呼び出す
+        // 「予算を作成・確認」ボタンをタップしたらonClick()を呼び出す
         findViewById(R.id.btLink).setOnClickListener(this);
 
         // キーボードの制御（フォーカスが外れたときにキーボードを非表示にする）
@@ -130,7 +130,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         if (getButton == R.id.btSearch) {
             clickBtSearch(view);
         }
-        // 「遷移」がクリックされたとき、画面遷移用のメソッドを呼び出す
+        // 「予算を作成・確認」がクリックされたとき、画面遷移用のメソッドを呼び出す
         if (getButton == R.id.btLink) {
             clickBtnLink(view);
         }
@@ -242,7 +242,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         tvMaxAmount.setText(String.format("%,d", maxAmount));
     }
 
-    //「遷移」がクリックされたとき
+    //「予算を作成・確認」がクリックされたとき
     public void clickBtnLink(View view) {
         Intent intent = new Intent(this, Main2Activity.class);  //インテントの作成
 
