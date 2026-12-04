@@ -18,7 +18,7 @@ public class BudgetFragment extends Fragment {
 
     private BudgetPieChartView chart;
     private TextView status;
-  　private TextView totalBudgetText;
+    private TextView totalBudgetText;
 
     private TextView livingText;
     private TextView leisureText;
@@ -41,7 +41,7 @@ public class BudgetFragment extends Fragment {
         // XMLの画面部品を取得
         chart = view.findViewById(R.id.confirmedBudgetChart);
         status = view.findViewById(R.id.budget_status);
-      　totalBudgetText = view.findViewById(R.id.text_total_budget);
+        totalBudgetText = view.findViewById(R.id.text_total_budget);
 
         livingText = view.findViewById(R.id.text_living_budget);
         leisureText = view.findViewById(R.id.text_fun_budget);
@@ -176,7 +176,7 @@ totalBudgetText.setText("全体予算：" + formatYen(totalBudget));
     }
 
     private void clearAmounts() {
-      　totalBudgetText.setText("全体予算：未設定");
+        totalBudgetText.setText("全体予算：未設定");
         livingText.setText("生活費：未設定");
         leisureText.setText("遊興費：未設定");
         savingsText.setText("貯蓄：未設定");
