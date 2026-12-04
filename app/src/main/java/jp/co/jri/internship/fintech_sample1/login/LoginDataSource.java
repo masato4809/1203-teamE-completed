@@ -1,6 +1,7 @@
 package jp.co.jri.internship.fintech_sample1.login;
 
 import android.content.Context;
+import android.util.Log;
 
 import java.io.IOException;
 import java.util.Date;
@@ -43,6 +44,7 @@ public class LoginDataSource {
             return new Result.Error(new Exception("ユーザーIDまたはパスワードが正しくありません"));
 
         } catch (Exception e) {
+            Log.e("LoginDataSource", "Failed to load or update user data", e);
             return new Result.Error(new IOException("Error logging in", e));
         }
     }

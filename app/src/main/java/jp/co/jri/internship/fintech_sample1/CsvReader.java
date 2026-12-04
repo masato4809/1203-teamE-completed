@@ -121,6 +121,9 @@ public class CsvReader {
                      new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
             String line;
             while ((line = bufferReader.readLine()) != null) {
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
                 // カンマ区切りで１つづつ配列に入れる
                 String[] RowData = line.split(",", -1);
                 if (RowData.length != 5 && RowData.length != 6) {
