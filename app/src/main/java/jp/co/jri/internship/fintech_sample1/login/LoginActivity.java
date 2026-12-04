@@ -118,6 +118,7 @@ public class LoginActivity extends AppCompatActivity {
     private void updateUiWithUser(LoggedInUserView model) {
         String welcome = getString(R.string.welcome) + model.getDisplayName();
         Intent intent = new Intent(this, MainActivity.class);  // インテントの作成
+        intent.putExtra("UserId", ((EditText) findViewById(R.id.userId)).getText().toString());
         startActivity(intent);                                 // 画面遷移
 
         Toast.makeText(getApplicationContext(), welcome, Toast.LENGTH_LONG).show(); // トーストを画面表示してユーザーへ通知

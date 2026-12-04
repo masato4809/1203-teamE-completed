@@ -23,7 +23,8 @@ public class Main2Activity extends AppCompatActivity {
         // アダプタ(TapPagerAdapter)を用いてタブ切り替え時のViewPager2の内容表示を制御する.
         // 遷移元のボタン名（buttonName）もアダプタに受け渡す
         ViewPager2 pager = (ViewPager2)findViewById(R.id.pager);
-        TapPagerAdapter adapter = new TapPagerAdapter(this,buttonName);
+        TapPagerAdapter adapter = new TapPagerAdapter(this, buttonName,
+                intent.getStringExtra("UserId"));
         pager.setAdapter(adapter);
 
         // TabLayoutとViewPager2を関連付ける（押下されたタブと内容表示を関連付ける）
@@ -39,6 +40,7 @@ public class Main2Activity extends AppCompatActivity {
                     }
                 }
         ).attach();
+
     }
 }
 

@@ -8,10 +8,12 @@ import androidx.viewpager2.adapter.FragmentStateAdapter;
 public class TapPagerAdapter extends FragmentStateAdapter {
 
     String buttonName2;
+    private final String userId;
 
-    public TapPagerAdapter(Main2Activity fragment, String buttonName1){
+    public TapPagerAdapter(Main2Activity fragment, String buttonName1, String userId){
         super(fragment);
         buttonName2 = buttonName1;        // 遷移元のボタン名を受け取る
+        this.userId = userId;
     }
 
     // 指定されたタブの位置（position）に対応するタブページ（Fragment）を作成する
@@ -20,6 +22,7 @@ public class TapPagerAdapter extends FragmentStateAdapter {
     public Fragment createFragment(int position){
         Fragment fragment = null;
         Bundle bundle = new Bundle();
+        bundle.putString("UserId", userId);
         // tab1選択時
         if (position == 0) {
             fragment = new Tab1Fragment();
