@@ -15,6 +15,7 @@ public class Main2Activity extends AppCompatActivity {
 
         // レイアウト（activity_main2.xml）を表示する
         setContentView(R.layout.activity_main2);
+        AppBrand.showInActionBar(this);
         findViewById(R.id.btLogout).setOnClickListener(v -> SessionNavigation.logout(this));
 
         // intentに格納されている遷移元のボタン名（buttonName）を受け取る

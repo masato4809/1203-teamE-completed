@@ -32,6 +32,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         // レイアウト（activity_main.xml）を表示する
         setContentView(R.layout.activity_main);
+        AppBrand.showInActionBar(this);
 
         int consecutiveDays = CharacterProgression.displayedDays(
                 getIntent().getIntExtra("ConsecutiveDays", 0));
