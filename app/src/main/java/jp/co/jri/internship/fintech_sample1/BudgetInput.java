@@ -150,19 +150,4 @@ final class BudgetInput {
         });
     }
 
-    static float[] chartValues(Context context, String userId) {
-        String[] saved = load(context, userId);
-        float[] values = new float[CATEGORIES.length];
-        float total = 0f;
-        for (int i = 0; i < CATEGORIES.length; i++) {
-            try {
-                values[i] = Math.max(0f, Float.parseFloat(saved[i + 2]));
-                if (!Float.isFinite(values[i])) values[i] = 0f;
-            } catch (NumberFormatException e) {
-                values[i] = 0f;
-            }
-            total += values[i];
-        }
-        return total > 0f ? values : new float[]{50f, 20f, 20f, 10f};
-    }
 }

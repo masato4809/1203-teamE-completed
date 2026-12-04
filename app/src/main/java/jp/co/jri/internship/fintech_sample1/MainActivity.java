@@ -4,6 +4,9 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.viewpager2.widget.ViewPager2;
+import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.tabs.TabLayoutMediator;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
@@ -27,6 +30,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         // レイアウト（activity_main.xml）を表示する
         setContentView(R.layout.activity_main);
+
+        ViewPager2 viewPager = findViewById(R.id.mainViewPager);
+        viewPager.setAdapter(new MainPagerAdapter(this));
+        viewPager.setOffscreenPageLimit(2);
+        TabLayout tabLayout = findViewById(R.id.mainTabLayout);
+        String[] tabNames = {"支出分析", "節約状況", "予算確認"};
+        new TabLayoutMediator(tabLayout, viewPager,
+                (tab, position) -> tab.setText(tabNames[position])).attach();
+        if (savedInstanceState == null) viewPager.setCurrentItem(0, false);
 
         // 「表示」ボタンをタップしたらonClick()を呼び出す
         findViewById(R.id.btSearch).setOnClickListener(this);
@@ -68,6 +80,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     //「表示」がクリックされたとき
     @SuppressLint("DefaultLocale")
     public void clickBtSearch(View view) {
+
+        // 共通の検索ボタンから支出分析タブの履歴・集計を更新する。
+        ViewPager2 viewPager = findViewById(R.id.mainViewPager);
+        viewPager.setCurrentItem(0, false);
 
         // 収支の集計領域を準備する
         int sumIncome = 0;  // 収入の集計領域

@@ -21,40 +21,115 @@
             android:layout_width="match_parent"
             android:layout_height="280dp" />
 
+        <TextView
+            android:id="@+id/recommendationText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="16dp"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/living_budget"
+            android:textColor="@color/colorPrimaryDark"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/livingRecommendation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
+
         <EditText
             android:id="@+id/livingBudgetInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="@string/living_budget"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/budget_input_background"
+            android:hint="@string/budget_amount_hint"
             android:inputType="numberDecimal"
+            android:minHeight="48dp"
+            android:padding="12dp"
             android:autofillHints="no" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/leisure_budget"
+            android:textColor="@color/colorPrimaryDark"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/leisureRecommendation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
 
         <EditText
             android:id="@+id/leisureBudgetInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="@string/leisure_budget"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/budget_input_background"
+            android:hint="@string/budget_amount_hint"
             android:inputType="numberDecimal"
+            android:minHeight="48dp"
+            android:padding="12dp"
             android:autofillHints="no" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/savings_budget"
+            android:textColor="@color/colorPrimaryDark"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/savingsRecommendation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
 
         <EditText
             android:id="@+id/savingsBudgetInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="@string/savings_budget"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/budget_input_background"
+            android:hint="@string/budget_amount_hint"
             android:inputType="numberDecimal"
+            android:minHeight="48dp"
+            android:padding="12dp"
             android:autofillHints="no" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/investment_budget"
+            android:textColor="@color/colorPrimaryDark"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/investmentRecommendation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
 
         <EditText
             android:id="@+id/investmentBudgetInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="@string/investment_budget"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/budget_input_background"
+            android:hint="@string/budget_amount_hint"
             android:inputType="numberDecimal"
+            android:minHeight="48dp"
+            android:padding="12dp"
             android:autofillHints="no" />
     </LinearLayout>
 

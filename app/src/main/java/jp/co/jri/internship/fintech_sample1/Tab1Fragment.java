@@ -34,8 +34,10 @@ public class Tab1Fragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        BudgetRecommendation recommendation = BudgetRecommendation.available(requireContext());
         BudgetPieChartView chart = requireView().findViewById(R.id.budgetPieChart);
-        chart.setValues(BudgetInput.chartValues(requireContext(),
-                requireArguments().getString("UserId")));
+        chart.setValues(recommendation.amounts);
+        TextView description = requireView().findViewById(R.id.recommendationText);
+        description.setText(recommendation.description());
     }
     }
