@@ -37,6 +37,25 @@ public class Tab2Fragment extends Fragment {
             BudgetInput.bind(input, requireContext(), userId, BudgetInput.CATEGORIES[i], null);
         }
 
+        // 登録ボタンを取得
+        android.widget.Button registerButton =
+                v.findViewById(R.id.registerButton);
+
+// 登録ボタンを押したらMainActivityに戻る
+        registerButton.setOnClickListener(view -> {
+            android.content.Intent intent = new android.content.Intent(
+                    requireContext(),
+                    MainActivity.class
+            );
+
+            intent.addFlags(
+                    android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
+            startActivity(intent);
+        });
+
         return v;
     }
 }

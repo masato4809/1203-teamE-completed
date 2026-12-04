@@ -131,6 +131,14 @@
             android:minHeight="48dp"
             android:padding="12dp"
             android:autofillHints="no" />
+        <Button
+            android:id="@+id/registerButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="16dp"
+            android:text="登録" />
+
     </LinearLayout>
 
 </ScrollView>
