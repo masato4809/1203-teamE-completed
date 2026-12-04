@@ -19,14 +19,28 @@ public class Tab1Fragment extends Fragment {
         // レイアウト（tab1_fragment.xml）を作成する
         View v =inflater.inflate(R.layout.tab1_fragment,container,false);
 
-        // TapPagerAdapterから遷移元のボタン名（buttonName）を受け取り、レイアウトに表示する
-        String buttonName = requireArguments().getString("ButtonName");
-        TextView textView = v.findViewById(R.id.tapButton);
-        textView.setText( buttonName + "がタップされました。");
-
         EditText budgetInput = v.findViewById(R.id.totalBudgetInput);
         BudgetInput.bind(budgetInput, requireContext(), requireArguments().getString("UserId"),
                 BudgetInput.TOTAL, null);
+
+        // 登録ボタンを取得
+        android.widget.Button registerButton =
+                v.findViewById(R.id.registerButton);
+
+// 登録ボタンを押したらMainActivityに戻る
+        registerButton.setOnClickListener(view -> {
+            android.content.Intent intent = new android.content.Intent(
+                    requireContext(),
+                    MainActivity.class
+            );
+
+            intent.addFlags(
+                    android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
+            startActivity(intent);
+        });
 
         return v;
         }
@@ -40,4 +54,4 @@ public class Tab1Fragment extends Fragment {
         TextView description = requireView().findViewById(R.id.recommendationText);
         description.setText(recommendation.description());
     }
-    }
+}
