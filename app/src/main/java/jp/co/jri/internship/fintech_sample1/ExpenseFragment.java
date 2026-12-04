@@ -25,6 +25,7 @@ public class ExpenseFragment extends Fragment {
 
     private ExpensePieChartView pieChartView;
 
+    // カテゴリー名と金額をセットで保持するクラス（二重の <> を避けるため）
     private static class CategoryItem {
         final String name;
         final long amount;

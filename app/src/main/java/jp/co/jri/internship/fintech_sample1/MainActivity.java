@@ -11,6 +11,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.SimpleAdapter;
@@ -31,6 +33,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         // レイアウト（activity_main.xml）を表示する
         setContentView(R.layout.activity_main);
 
+        int consecutiveDays = CharacterProgression.displayedDays(
+                getIntent().getIntExtra("ConsecutiveDays", 0));
+        TextView loginStatus = findViewById(R.id.tvLoginStatus);
+        loginStatus.setText(getString(R.string.login_status, consecutiveDays));
+        showCharacters(CharacterProgression.stageFor(consecutiveDays));
+        findViewById(R.id.btLogout).setOnClickListener(v -> SessionNavigation.logout(this));
+
         ViewPager2 viewPager = findViewById(R.id.mainViewPager);
         viewPager.setAdapter(new MainPagerAdapter(this));
         viewPager.setOffscreenPageLimit(2);
@@ -42,7 +51,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         // 「表示」ボタンをタップしたらonClick()を呼び出す
         findViewById(R.id.btSearch).setOnClickListener(this);
-        // 「遷移」ボタンをタップしたらonClick()を呼び出す
+        // 「予算を作成・確認」ボタンをタップしたらonClick()を呼び出す
         findViewById(R.id.btLink).setOnClickListener(this);
 
         // キーボードの制御（フォーカスが外れたときにキーボードを非表示にする）
@@ -62,6 +71,57 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         });
     }
 
+    private void showCharacters(int stage) {
+        int[] featuredImages = {
+                R.drawable.midosuke,
+                R.drawable.midosuke_papa,
+                R.drawable.midosuke_mama,
+                R.drawable.midosuke_grandparents,
+                R.drawable.midosuke_papa,
+                R.drawable.midosuke_grandparents,
+                R.drawable.midosuke
+        };
+        int[] featuredDescriptions = {
+                R.string.midosuke_character,
+                R.string.papa_character,
+                R.string.mama_character,
+                R.string.grandparents_character,
+                R.string.papa_character,
+                R.string.grandparents_character,
+                R.string.midosuke_character
+        };
+        int[][] companions = {
+                {}, {}, {}, {},
+                {R.drawable.midosuke_mama},
+                {R.drawable.midosuke},
+                {R.drawable.midosuke_papa, R.drawable.midosuke_mama,
+                        R.drawable.midosuke_grandparents}
+        };
+        int[][] companionDescriptions = {
+                {}, {}, {}, {},
+                {R.string.mama_character},
+                {R.string.midosuke_character},
+                {R.string.papa_character, R.string.mama_character,
+                        R.string.grandparents_character}
+        };
+
+        ImageView featured = findViewById(R.id.ivFeaturedCharacter);
+        featured.setImageResource(featuredImages[stage]);
+        featured.setContentDescription(getString(featuredDescriptions[stage]));
+
+        LinearLayout companionRow = findViewById(R.id.companionRow);
+        companionRow.removeAllViews();
+        companionRow.setVisibility(companions[stage].length == 0 ? View.GONE : View.VISIBLE);
+        for (int index = 0; index < companions[stage].length; index++) {
+            ImageView character = new ImageView(this);
+            character.setImageResource(companions[stage][index]);
+            character.setContentDescription(getString(companionDescriptions[stage][index]));
+            character.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            companionRow.addView(character, new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
+        }
+    }
+
     // ボタンをタップした時に実行するメソッド
     @Override
     public void onClick(View view) {
@@ -71,7 +131,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         if (getButton == R.id.btSearch) {
             clickBtSearch(view);
         }
-        // 「遷移」がクリックされたとき、画面遷移用のメソッドを呼び出す
+        // 「予算を作成・確認」がクリックされたとき、画面遷移用のメソッドを呼び出す
         if (getButton == R.id.btLink) {
             clickBtnLink(view);
         }
@@ -183,7 +243,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         tvMaxAmount.setText(String.format("%,d", maxAmount));
     }
 
-    //「遷移」がクリックされたとき
+    //「予算を作成・確認」がクリックされたとき
     public void clickBtnLink(View view) {
         Intent intent = new Intent(this, Main2Activity.class);  //インテントの作成
 

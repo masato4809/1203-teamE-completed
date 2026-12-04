@@ -233,4 +233,34 @@
     </LinearLayout>
 
   </LinearLayout>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/colorPrimary" android:text="@string/max_spending" android:textColor="#ffffff" android:textSize="18sp" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@color/colorSurfaceGreen" android:gravity="center" android:text="@string/max_date" />
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@color/colorSurfaceGreen" android:gravity="center" android:text="@string/max_dealer" />
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@color/colorSurfaceGreen" android:gravity="center" android:text="@string/max_contents" />
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@color/colorSurfaceGreen" android:gravity="center" android:text="@string/max_purpose" />
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@color/colorSurfaceGreen" android:gravity="center" android:text="@string/max_amount" />
+  </LinearLayout>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+    <TextView android:id="@+id/tvMaxTransDate" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" />
+    <TextView android:id="@+id/tvMaxSupplier" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" />
+    <TextView android:id="@+id/tvMaxContent" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" />
+    <TextView android:id="@+id/tvMaxUse" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" />
+    <TextView android:id="@+id/tvMaxAmount" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" />
+  </LinearLayout>
+  <!-- 追記：カテゴリー別支出（円グラフ） -->
+  <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="8dp"
+      android:background="@color/colorPrimary"
+      android:text="カテゴリー別支出"
+      android:textColor="#ffffff"
+      android:textSize="18sp" />
+
+  <jp.co.jri.internship.fintech_sample1.ExpensePieChartView
+      android:id="@+id/expensePieChart"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content" />
+</LinearLayout>
 </androidx.core.widget.NestedScrollView>

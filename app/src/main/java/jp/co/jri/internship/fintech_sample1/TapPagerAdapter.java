@@ -32,9 +32,6 @@ public class TapPagerAdapter extends FragmentStateAdapter {
         else if (position == 1){
             fragment = new Tab2Fragment();
         }
-        else if (position == 2) {
-            fragment = new BudgetFragment();
-        }
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -42,6 +39,6 @@ public class TapPagerAdapter extends FragmentStateAdapter {
     //タブの数を返す
     @Override
     public int getItemCount(){
-      return 3;
+      return 2;
     }
 }

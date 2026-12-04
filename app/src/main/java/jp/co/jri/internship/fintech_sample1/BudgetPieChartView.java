@@ -41,6 +41,8 @@ public class BudgetPieChartView extends View {
             10000L
     };
 
+    private String centerTitle = "おすすめ予算";
+
     private final NumberFormat numberFormat =
             NumberFormat.getIntegerInstance(Locale.JAPAN);
 
@@ -55,7 +57,29 @@ public class BudgetPieChartView extends View {
      * 入力欄から値を渡されてもグラフには反映しない。
      */
     public void setValues(float[] newValues) {
-        // 今回は何もしない
+        if (newValues == null || newValues.length != values.length) {
+            return;
+        }
+        // 不正な値があれば更新しない
+        for (float value : newValues) {
+            if (Float.isNaN(value)
+                    || Float.isInfinite(value)
+                    || value < 0f
+                    || value > Integer.MAX_VALUE) {
+                return;
+            }
+        }
+
+        for (int i = 0; i < values.length; i++) {
+            values[i] = Math.round(newValues[i]);
+        }
+
+        invalidate(); // 円グラフを描き直す
+    }
+
+    public void setCenterTitle(String title) {
+        centerTitle = title;
+        invalidate();
     }
 
     private String formatYen(long amount) {
@@ -280,13 +304,15 @@ public class BudgetPieChartView extends View {
         );
 
         // 中央の「おすすめ予算」
+// 中央の「おすすめ予算」
+// 中央のタイトル
         paint.setTextAlign(Paint.Align.CENTER);
         paint.setColor(Color.DKGRAY);
         paint.setTextSize(10f * scaledDensity);
         paint.setFakeBoldText(false);
 
         canvas.drawText(
-                "おすすめ予算",
+                centerTitle,
                 centerX,
                 centerY - 5f * density,
                 paint
