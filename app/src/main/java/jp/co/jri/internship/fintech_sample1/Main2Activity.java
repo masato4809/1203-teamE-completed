@@ -29,12 +29,26 @@ public class Main2Activity extends AppCompatActivity {
 
         // TabLayoutとViewPager2を関連付ける（押下されたタブと内容表示を関連付ける）
         TabLayout tabs = (TabLayout)findViewById(R.id.tab_layout);
+        String[] tabNames = {
+                "全体予算",
+                "カテゴリー別予算"
+        };
+
         new TabLayoutMediator(
                 tabs,
                 pager,
-                (tab, position) -> tab.setText("TAB" + (position + 1))
+                (tab, position) -> {
+                    if (position == 0) {
+                        tab.setText("全体予算");
+                    } else if (position == 1) {
+                        tab.setText("カテゴリー別予算");
+                    } else if (position == 2) {
+                        tab.setText("予算");
+                    } else {
+                        tab.setText("TAB" + (position + 1));
+                    }
+                }
         ).attach();
-
     }
 }
 
