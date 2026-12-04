@@ -13,6 +13,18 @@
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/text_total_budget"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="#E8F5E9"
+        android:padding="12dp"
+        android:text="全体予算：未設定"
+        android:textColor="#00695C"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
         android:id="@+id/text_living_budget"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
