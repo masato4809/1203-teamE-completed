@@ -92,6 +92,13 @@ public class Tab2Fragment extends Fragment {
             startActivity(intent);
         });
 
+        android.widget.Button backButton =
+                v.findViewById(R.id.backButton);
+
+        backButton.setOnClickListener(view -> {
+            requireActivity().finish();
+        });
+
         return v;
     }
 }
