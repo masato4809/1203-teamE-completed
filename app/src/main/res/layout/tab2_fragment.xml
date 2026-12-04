@@ -18,10 +18,18 @@
             android:textColor="@color/colorPrimaryDark"
             android:textSize="20sp" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="おすすめ予算（先月の支出をもとに算出）"
+            android:textColor="@color/colorPrimaryDark"
+            android:textSize="16sp" />
+
         <jp.co.jri.internship.fintech_sample1.BudgetPieChartView
             android:id="@+id/budgetPieChart"
             android:layout_width="match_parent"
-            android:layout_height="280dp" />
+            android:layout_height="340dp" />
 
         <TextView
             android:id="@+id/recommendationText"
@@ -133,14 +141,30 @@
             android:minHeight="48dp"
             android:padding="12dp"
             android:autofillHints="no" />
-        <Button
-            android:id="@+id/registerButton"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="end"
             android:layout_marginTop="16dp"
-            android:text="登録" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <Button
+                android:id="@+id/backButton"
+                android:layout_width="96dp"
+                android:layout_height="48dp"
+                android:text="戻る" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/registerButton"
+                android:layout_width="96dp"
+                android:layout_height="48dp"
+                android:text="登録" />
+        </LinearLayout>
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>

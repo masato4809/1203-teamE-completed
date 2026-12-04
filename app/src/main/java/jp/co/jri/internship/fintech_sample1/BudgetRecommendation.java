@@ -116,17 +116,11 @@ final class BudgetRecommendation {
 
     // 先月のカテゴリー別支出額を取得する
 // 順番：生活費、遊興費、貯蓄、投資
-    static long[] getPreviousMonthSpending(Context context)
-            throws IOException {
-
-        Calendar previous = Calendar.getInstance();
-
-        // 月末でも正しく先月を取得する
-        previous.set(Calendar.DAY_OF_MONTH, 1);
-        previous.add(Calendar.MONTH, -1);
-
-        int year = previous.get(Calendar.YEAR);
-        int month = previous.get(Calendar.MONTH) + 1;
+    static long[] getSpendingForMonth(
+            Context context,
+            int year,
+            int month
+    ) throws IOException {
 
         String monthPrefix = String.format(
                 Locale.ROOT,

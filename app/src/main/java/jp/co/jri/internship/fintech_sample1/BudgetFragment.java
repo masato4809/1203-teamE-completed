@@ -88,9 +88,26 @@ totalBudgetText.setText("全体予算：" + formatYen(totalBudget));
 
             if (budget.isAllBudget) {
                 // 先月の支出を取得
+// ログイン日時を基準にしたレコメンド対象月を取得
+// 今回はユーザー「111111」を使用
+                BudgetRecommendation recommendation = BudgetRecommendation.available(requireContext(), "111111");
+
+                if (!recommendation.hasData) {
+                    status.setText(
+                            "今月の全体予算："
+                                    + formatYen(budget.totalAmount)
+                                    + "\nログイン日時の前月に支出データがないため、"
+                                    + "カテゴリー別に配分できません"
+                    );
+                    return;
+                }
+
+// レコメンドと同じ対象月の、5％減らす前の支出を取得
                 long[] previousSpending =
-                        BudgetRecommendation.getPreviousMonthSpending(
-                                requireContext()
+                        BudgetRecommendation.getSpendingForMonth(
+                                requireContext(),
+                                recommendation.year,
+                                recommendation.month
                         );
 
                 // 全体予算を先月の支出割合で配分
