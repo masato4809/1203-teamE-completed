@@ -5,6 +5,7 @@
     <string name="prompt_password">パスワード</string>
     <string name="action_sign_in">ログイン</string>
     <string name="action_sign_in_short">ログイン</string>
+    <string name="logout">ログアウト</string>
     <string name="welcome">"ようこそ "</string>
     <string name="login_status">連続ログイン: %1$d日</string>
     <string name="midosuke_character">ミドすけ</string>
